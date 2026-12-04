@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DevCore '23 Wrapped</title>
+<meta name="description" content="DevCore '23 Wrapped 2026: a year of our class group chat.">
+<meta name="theme-color" content="#0f0f10">
+<meta property="og:title" content="DevCore '23 Wrapped 2026">
+<meta property="og:description" content="18,000 messages. 3,469 stickers. 5 group names in 38 hours. Find yourself.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2-variations"),url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fonts/figtree.woff2") format("woff2-variations"),url("fonts/figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
+</style>
+<style>
+/* Layout: one full-height story stage (phone-shaped on desktop). Grainy near-black ground, drifting aurora blobs per slide, wide display type, glowing count-ups, vertical story transitions. Single dark look by design. */
+:root{
+  --ground:#0f0f10; --ink:#f4f1ea; --mute:rgba(244,241,234,.66); --glass:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+  --lime:#d4f27a; --lav:#b3aeff; --salmon:#ff9c8a; --sun:#ffd84d; --mint:#6ef0d8; --pink:#ff9bd2;
+  --wide:"Archivo","Arial Black",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+button{font:inherit;color:inherit}
+.app{height:100%;display:grid;place-items:center;background:radial-gradient(70% 60% at 20% 10%,#1d1640,transparent 70%),radial-gradient(60% 60% at 90% 90%,#2a1220,transparent 70%),var(--ground)}
+.stage{position:relative;width:100%;max-width:460px;height:100%;max-height:940px;overflow:hidden;background:var(--ground);container-type:size;isolation:isolate;touch-action:pan-y}
+@media (min-width:560px){.stage{height:calc(100% - 32px);border-radius:32px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}}
+
+/* grain */
+.grain{position:absolute;inset:-50%;z-index:6;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* chrome */
+.bars{position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;display:flex;gap:3px}
+.bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.chrome{position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 24px);left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.chrome>*{pointer-events:auto}
+.circ{all:unset;box-sizing:border-box;cursor:pointer;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(40,40,46,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .25s var(--ease),background .25s}
+.circ:hover{background:rgba(60,60,68,.8)}.circ:active{transform:scale(.92)}
+.circ:focus-visible,.pill:focus-visible,.share:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.circ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:99px;background:rgba(40,40,46,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:700;font-size:15px;white-space:nowrap;min-width:0;overflow:hidden}
+.eq{display:flex;gap:2.5px;align-items:flex-end;height:15px}
+.eq span{width:3.5px;background:#fff;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:-.4s}.eq span:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.paused .eq span{animation-play-state:paused}
+.foot{position:absolute;z-index:30;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:grid;grid-template-columns:64px 1fr 64px;align-items:end;pointer-events:none}
+.foot>*{pointer-events:auto}
+.next{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14px;transition:opacity .4s}
+.next .circ{width:56px;height:56px}
+.share{all:unset;box-sizing:border-box;cursor:pointer;justify-self:center;padding:17px 30px;border-radius:99px;background:#fff;color:#111;font-weight:800;font-size:17px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s var(--ease)}
+.share:active{transform:scale(.95)}
+.toast{position:absolute;z-index:60;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translate(-50%,20px);opacity:0;padding:11px 16px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:14px;transition:all .35s var(--ease);pointer-events:none;max-width:86%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* slides */
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2.2cqh;padding:calc(env(safe-area-inset-top,0px) + 96px) max(24px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 108px) max(24px,env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;transform:translateY(9%) scale(.97);transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s .9s;--acc:var(--lime)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s}
+.slide.past{transform:translateY(-7%) scale(.96)}
+.slide.center{align-items:center;text-align:center}
+.aura{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aura i{position:absolute;width:95cqw;height:60cqh;border-radius:50%;opacity:.75;background:radial-gradient(closest-side,var(--c),transparent);animation:drift 16s ease-in-out infinite alternate}
+.aura i:nth-child(1){--c:var(--a1);left:-40cqw;top:-22cqh}
+.aura i:nth-child(2){--c:var(--a2);right:-45cqw;bottom:-18cqh;animation-duration:19s;animation-delay:-6s}
+.aura i:nth-child(3){--c:var(--a3);left:-30cqw;bottom:-28cqh;width:80cqw;animation-duration:22s;animation-delay:-11s;opacity:.55}
+@keyframes drift{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(14cqw,6cqh) rotate(25deg) scale(1.15)}100%{transform:translate(-6cqw,12cqh) rotate(-15deg) scale(.95)}}
+.rainbow{position:absolute;z-index:-1;left:-35cqw;top:-48cqh;width:150cqw;height:85cqh;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 200deg,#ff4d4d,#ffb84d,#f5ff6e,#5dff9b,#4dc3ff,#8a6bff,#ff4dd8,#ff4d4d);
+  -webkit-mask:radial-gradient(closest-side,transparent 68%,#000 78%,#000 86%,transparent 98%);mask:radial-gradient(closest-side,transparent 68%,#000 78%,#000 86%,transparent 98%);
+  filter:blur(18px);opacity:.75;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms + 150ms)}
+.on .rv{opacity:1;transform:none;filter:none}
+
+/* type */
+.kicker{font-weight:800;font-size:min(5cqw,2.7cqh);color:var(--acc);letter-spacing:-.01em}
+.wide{font-family:var(--wide);font-stretch:125%;font-weight:850;letter-spacing:-.035em;line-height:.95;margin:0;text-wrap:balance}
+.cond{font-family:var(--wide);font-stretch:62%;font-weight:800;letter-spacing:-.02em;line-height:.9}
+.h1{font-size:min(16cqw,8.5cqh);color:var(--acc)}
+.h2{font-size:min(9.6cqw,5.2cqh);color:var(--acc)}
+.h3{font-size:min(7cqw,3.8cqh);color:var(--acc)}
+.big{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:min(21.5cqw,13cqh);line-height:.9;letter-spacing:-.05em;color:var(--acc);font-variant-numeric:tabular-nums;text-shadow:0 0 28px color-mix(in srgb,var(--acc) 55%,transparent),0 0 70px color-mix(in srgb,var(--acc) 30%,transparent)}
+.sub{margin:0;font-weight:600;font-size:min(5.2cqw,2.8cqh);line-height:1.3;color:var(--acc);max-width:34ch;text-wrap:balance}
+.note{margin:0;font-size:min(4cqw,2.2cqh);line-height:1.4;color:var(--mute);max-width:36ch}
+.note b{color:var(--ink)}
+.tag{display:inline-flex;align-self:flex-start;padding:7px 13px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-weight:700;font-size:13px;letter-spacing:.02em}
+.center .tag{align-self:center}
+
+/* sparkles */
+.spark{position:absolute;z-index:2;width:var(--s,40px);height:calc(var(--s,40px) * 1.5);pointer-events:none;animation:twinkle var(--t,3.2s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes twinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.55}50%{transform:scale(1) rotate(8deg);opacity:1}}
+
+/* list (top yappers / vocab) */
+.rank{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:26px auto 1fr;align-items:center;gap:14px}
+.rank .n{font-weight:800;font-size:min(6cqw,3.2cqh);color:var(--acc)}
+.rank .tile{width:var(--sz);height:var(--sz);display:grid;place-items:center;font-family:var(--wide);font-stretch:110%;font-weight:900;font-size:calc(var(--sz) * .36);color:rgba(0,0,0,.72);background:linear-gradient(145deg,hsl(var(--h) 85% 78%),hsl(calc(var(--h) + 50) 70% 52%));position:relative;overflow:hidden}
+.rank .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);transition:transform 1.4s var(--ease);transition-delay:calc(var(--d,0) * 90ms + 500ms)}
+.on .rank .tile::after{transform:translateX(120%)}
+.rank .t{min-width:0}
+.rank .nm{display:block;font-family:var(--wide);font-stretch:118%;font-weight:850;letter-spacing:-.03em;font-size:min(6.6cqw,3.5cqh);line-height:1;color:var(--acc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .by{display:block;margin-top:4px;font-weight:600;font-size:min(4.6cqw,2.5cqh);color:var(--acc);opacity:.85}
+
+/* holo card */
+.holo{position:relative;display:grid;grid-template-columns:1fr 17%;border-radius:30px;overflow:hidden;color:#fff;width:100%;aspect-ratio:.78;max-height:58cqh;max-width:100%;align-self:center;
+  background:linear-gradient(165deg,#f4c77d 0%,#e6eadf 16%,#b6d3f2 30%,#7a6ff0 55%,#4c33c9 78%,#7d74f2 100%);box-shadow:0 30px 80px rgba(80,50,220,.35)}
+.holo::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,240,200,.55) 1px,transparent 1.5px) 0 0/14px 14px;mask:linear-gradient(180deg,transparent 30%,#000 60%,transparent);-webkit-mask:linear-gradient(180deg,transparent 30%,#000 60%,transparent);opacity:.5}
+.holo::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.38) 48%,rgba(160,255,240,.25) 52%,transparent 60%);animation:sheen 4.5s var(--ease) infinite}
+@keyframes sheen{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.holo .main{position:relative;z-index:1;display:flex;flex-direction:column;padding:8% 0 7% 9%;min-width:0}
+.holo .av{width:62%;height:auto;aspect-ratio:1;border-radius:50%;margin:0 auto 0 4%;display:grid;place-items:center;font-family:var(--wide);font-stretch:110%;font-weight:900;font-size:min(16cqw,8.5cqh);color:rgba(20,10,60,.75);
+  background:conic-gradient(from 30deg,#fff3d1,#c9f0ff,#d2c6ff,#ffd1f0,#fff3d1);box-shadow:0 0 0 5px rgba(255,255,255,.75),inset 0 -12px 30px rgba(60,30,160,.35)}
+.holo .who{margin-top:auto;font-family:var(--wide);font-stretch:62%;font-weight:800;font-size:min(13cqw,7cqh);line-height:.9;letter-spacing:-.02em;color:#f2ffe9;overflow-wrap:anywhere;text-wrap:balance}
+.holo hr{border:0;border-top:1.5px solid rgba(255,255,255,.75);margin:5% 0 4%;width:100%}
+.holo .st{display:flex;gap:9%}
+.holo .st div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.holo .st small{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:min(2.9cqw,1.6cqh);letter-spacing:-.01em;color:#d9f6ff;text-transform:uppercase;white-space:nowrap}
+.holo .st b{font-family:var(--wide);font-stretch:62%;font-weight:800;font-size:min(9cqw,4.8cqh);line-height:.9;color:#f2ffe9;font-variant-numeric:tabular-nums}
+.holo .side{position:relative;z-index:1;margin:5% 6% 5% 0;border-radius:0 22px 22px 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 55%,rgba(200,255,170,.45));display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;writing-mode:vertical-rl;color:#121018}
+.holo .side .w{font-family:var(--wide);font-stretch:62%;font-weight:900;font-size:min(6.6cqw,3.6cqh);letter-spacing:-.02em;font-style:italic}
+.holo .side .r{font-family:var(--wide);font-stretch:100%;font-weight:900;font-size:min(3cqw,1.7cqh);letter-spacing:.02em}
+
+/* names */
+.names{display:flex;flex-direction:column;gap:1.2cqh}
+.names .old{position:relative;align-self:flex-start;font-family:var(--wide);font-stretch:110%;font-weight:800;font-size:min(5.4cqw,2.9cqh);letter-spacing:-.02em;color:var(--ink);opacity:.9}
+.names .old::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:3px;border-radius:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);transition-delay:calc(var(--d,0) * 90ms + 750ms)}
+.on .names .old::after{transform:scaleX(1)}
+.on .names .old{opacity:.45;transition:opacity .5s ease calc(var(--d,0) * 90ms + 900ms),transform .9s var(--ease) calc(var(--d,0) * 90ms + 150ms),filter .8s}
+.chip-holo{align-self:flex-start;padding:10px 18px;border-radius:14px;font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:min(8cqw,4.4cqh);letter-spacing:-.04em;color:#1a1240;background:linear-gradient(120deg,#f4c77d,#e6eadf,#b6d3f2,#b3aeff,#f9c2ee);background-size:200% 100%;animation:shimmer 4s linear infinite;box-shadow:0 0 40px rgba(179,174,255,.45)}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* bubbles */
+.bub{align-self:flex-start;max-width:88%;padding:11px 14px 9px;border-radius:4px 18px 18px 18px;background:rgba(255,255,255,.09);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:min(4.6cqw,2.5cqh);line-height:1.35}
+.bub.me{align-self:flex-end;border-radius:18px 4px 18px 18px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.bub cite{display:block;font-style:normal;font-weight:800;font-size:12px;color:var(--acc);margin-bottom:3px}
+.bub time{display:block;text-align:right;font-size:11px;color:var(--mute);margin-top:3px}
+
+/* charts */
+.chart{display:flex;align-items:flex-end;gap:5px;height:22cqh}
+.chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;min-width:0}
+.chart .c span{width:100%;height:var(--h);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 25%,transparent));opacity:.45;transform:scaleY(0);transform-origin:bottom;transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 45ms + 350ms)}
+.chart .c span.hi{opacity:1;box-shadow:0 0 24px color-mix(in srgb,var(--acc) 60%,transparent)}
+.on .chart .c span{transform:none}
+.chart .c em{font-style:normal;font-weight:700;font-size:11px;color:var(--mute);height:12px}
+
+/* people rows */
+.ppl{display:flex;flex-direction:column;gap:1.4cqh}
+.ppl .p{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-width:0}
+.av{width:var(--sz,44px);height:var(--sz,44px);border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--wide);font-stretch:110%;font-weight:900;font-size:calc(var(--sz,44px) * .38);color:rgba(0,0,0,.72);background:linear-gradient(145deg,hsl(var(--h) 85% 78%),hsl(calc(var(--h) + 50) 70% 52%))}
+.ppl .nm{font-weight:800;font-size:min(4.8cqw,2.6cqh);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppl .lbl{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.ppl .why{display:block;font-size:min(3.8cqw,2.1cqh);color:var(--mute);white-space:normal}
+.ppl .v{font-family:var(--wide);font-stretch:80%;font-weight:900;font-size:min(6.4cqw,3.4cqh);color:var(--acc);font-variant-numeric:tabular-nums}
+
+/* polaroids */
+.pola{position:relative;height:30cqh;margin:1cqh 0}
+.pola .card{position:absolute;width:44%;padding:8px 8px 12px;background:#f6f3ec;color:#141414;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--r)) translateY(30px) scale(.9);opacity:0;transition:transform 1s var(--ease),opacity .6s ease;transition-delay:calc(var(--d) * 140ms + 300ms)}
+.on .pola .card{transform:rotate(var(--r));opacity:1}
+.pola .card .ph{aspect-ratio:1.05;border-radius:3px;display:grid;place-items:center;font-family:var(--wide);font-stretch:110%;font-weight:900;font-size:min(10cqw,5.4cqh);color:rgba(0,0,0,.7);background:linear-gradient(145deg,hsl(var(--h) 85% 78%),hsl(calc(var(--h) + 50) 70% 52%))}
+.pola .card b{display:block;margin-top:7px;font-family:var(--wide);font-stretch:85%;font-weight:900;font-size:min(4.4cqw,2.4cqh);line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pola .card span{font-weight:700;font-size:12px;opacity:.7}
+
+/* emoji */
+.emo-hero{font-size:min(30cqw,16cqh);line-height:1;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 12px 30px rgba(255,216,77,.35))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.emo-row{display:flex;justify-content:center;gap:5cqw}
+.emo-row div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.emo-row b{font-size:min(10cqw,5.4cqh);line-height:1}
+.emo-row span{font-weight:800;font-size:13px;color:var(--acc);font-variant-numeric:tabular-nums}
+
+/* duo */
+.duo{display:flex;justify-content:center;align-items:center}
+.duo .av{--sz:min(34cqw,18cqh);box-shadow:0 0 0 4px var(--ground)}
+.duo .av:last-child{margin-left:-7cqw}
+.duo .x{position:relative;z-index:2;margin:0 -5cqw;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#111;font-weight:900;font-size:22px;box-shadow:0 0 0 4px var(--ground)}
+
+/* grid stats */
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqh 18px}
+.grid6 div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.grid6 b{font-family:var(--wide);font-stretch:80%;font-weight:900;font-size:min(11cqw,6cqh);line-height:.9;color:var(--acc);font-variant-numeric:tabular-nums}
+.grid6 div>span{font-weight:700;font-size:min(3.9cqw,2.1cqh);line-height:1.25;color:var(--ink)}
+.grid6 small{font-size:min(3.5cqw,1.9cqh);color:var(--mute)}
+
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 24px;border-radius:99px;font-weight:800;font-size:17px;background:var(--acc);color:#111;box-shadow:0 0 40px color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .25s var(--ease)}
+.cta.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.cta:active{transform:scale(.95)}.cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* tap zones */
+.tap{position:absolute;z-index:20;top:84px;bottom:100px;cursor:pointer}
+.tap.l{left:0;width:30%}.tap.r{right:0;width:70%}
+
+/* overlays */
+.sheet{position:absolute;inset:0;z-index:50;background:var(--ground);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .65s var(--ease);--acc:var(--lav)}
+.sheet.on{transform:none}
+.sheet .aura{z-index:0}
+.sheet>*:not(.aura){position:relative;z-index:1}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 18px) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
+.sheet-head h2{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:26px;letter-spacing:-.04em;color:var(--acc)}
+.search{margin:6px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));position:relative}
+.search input{width:100%;padding:16px 18px 16px 48px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:600 17px var(--body);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2.2}
+.plist{flex:1;overflow-y:auto;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(10px,env(safe-area-inset-left,0px))}
+.plist button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:30px 44px 1fr auto;gap:12px;align-items:center;padding:9px 8px;border-radius:14px;transition:background .2s}
+.plist button:hover,.plist button:focus-visible{background:rgba(255,255,255,.07)}
+.plist .k{font-weight:800;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.plist .nm{font-weight:700;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist .v{font-weight:700;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.plist .empty{padding:20px 10px;color:var(--mute)}
+.mine{position:absolute;inset:0;z-index:55;overflow-y:auto;background:var(--ground);transform:translateY(100%);transition:transform .7s var(--ease);--acc:var(--lime)}
+.mine.on{transform:none}
+.mine .aura{position:fixed}
+.mine-in{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(20px,env(safe-area-inset-left,0px))}
+.mine .holo{max-height:none}
+.persona{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.persona small{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.persona strong{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:28px;letter-spacing:-.04em;color:var(--acc);line-height:1}
+.persona p{margin:0;color:var(--ink);font-size:16px}
+.mine .grid6{padding:18px;border-radius:22px;background:var(--glass);border:1px solid var(--line)}
+.mine .grid6 b{font-size:34px}.mine .grid6 div>span{font-size:14px}
+.extra{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mute)}
+.extra b{color:var(--ink)}
+
+@container (max-height:720px){
+  .slide{gap:1.6cqh}
+  .hs{display:none}
+  .holo{max-height:50cqh}
+  .bub{padding:8px 12px 7px}
+  .names{gap:.8cqh}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.on,.slide.past{transform:none;transition:opacity .2s}
+  .rv{transform:none;filter:none;transition:opacity .2s}
+  .aura i,.rainbow,.grain,.spark,.emo-hero,.holo::after,.chip-holo,.eq span{animation:none}
+  .chart .c span,.pola .card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <main class="stage" id="stage" aria-roledescription="story">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="chrome">
+      <button class="circ" id="backBtn" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pill" aria-hidden="true"><span class="eq"><span></span><span></span><span></span></span><span>DevCore '23 · Wrapped</span></div>
+      <button class="circ" id="pauseBtn" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" id="pauseIco"><path d="M9 6v12M15 6v12"/></svg></button>
+    </div>
+    <div id="slides"></div>
+    <div class="tap l" id="tapL" aria-hidden="true"></div>
+    <div class="tap r" id="tapR" aria-hidden="true"></div>
+    <div class="foot">
+      <div class="next" id="nextWrap"><span>Next</span><button class="circ" id="nextBtn" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
+      <button class="share" id="shareBtn" type="button">Share this story</button>
+      <span></span>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</div>
+
+<script>
+const PEOPLE = [{"n":"Renowned Oau","r":1,"c":1382,"st":589,"im":29,"de":24,"ed":7,"ni":32,"ph":12,"pm":1,"e":["😂","🥲","🔥"],"ad":149,"fd":"Jan 1","du":"_CAMBRIDGESTORES_ Oau","w":["don","today","stt"],"q":128,"ln":12},{"n":"_CAMBRIDGESTORES_ Oau","r":2,"c":1172,"st":91,"im":42,"de":7,"ed":21,"ni":18,"ph":13,"pm":1,"e":["😂","😩","🤧"],"ad":144,"fd":"Jan 6","du":"Renowned Oau","w":["omo","class","shey"],"q":102,"ln":7},{"n":"Light","r":3,"c":1124,"st":447,"im":30,"de":14,"ed":12,"ni":15,"ph":10,"pm":1,"e":["😂","😭","🌚"],"ad":165,"fd":"Jan 1","du":"Renowned Oau","w":["happy","oau","birthday"],"q":81,"ln":13},{"n":"Convenant Swe","r":4,"c":953,"st":315,"im":15,"de":7,"ed":14,"ni":87,"ph":12,"pm":1,"e":["😭","🤣","😂"],"ad":132,"fd":"Jan 1","du":"_CAMBRIDGESTORES_ Oau","w":["omo","don","name"],"q":147,"ln":2},{"n":"Sir Hope","r":5,"c":828,"st":302,"im":37,"de":6,"ed":7,"ni":4,"ph":15,"pm":7,"e":["😂","🌚","🔥"],"ad":170,"fd":"Jan 10","du":"_CAMBRIDGESTORES_ Oau","w":["class","csc","exactly"],"q":42,"ln":16},{"n":"Mary 🧸","r":6,"c":795,"st":2,"im":138,"de":4,"ed":20,"ni":6,"ph":11,"pm":1,"e":["🔥","🙏","😊"],"ad":128,"fd":"Jan 3","du":"_CAMBRIDGESTORES_ Oau","w":["sen","class","time"],"q":19,"ln":32},{"n":"Dämon","r":7,"c":758,"st":59,"im":40,"de":14,"ed":37,"ni":97,"ph":22,"pm":2,"e":["🔥","😂","😭"],"ad":104,"fd":"Jan 1","du":"Renowned Oau","w":["lol","time","code"],"q":71,"ln":1},{"n":"Abefe","r":8,"c":651,"st":202,"im":9,"de":16,"ed":13,"ni":11,"ph":8,"pm":6,"e":["😂","🔥","😅"],"ad":134,"fd":"Jan 5","du":"Renowned Oau","w":["class","last","stt"],"q":62,"ln":5},{"n":"k♡re","r":9,"c":629,"st":45,"im":23,"de":2,"ed":18,"ni":11,"ph":9,"pm":1,"e":["🧸","😭","🫩"],"ad":114,"fd":"Jan 7","du":"Renowned Oau","w":["cpe","don","okii"],"q":163,"ln":2},{"n":"Samkiel","r":10,"c":546,"st":53,"im":70,"de":14,"ed":8,"ni":74,"ph":10,"pm":2,"e":["😹","🔥","🙏"],"ad":137,"fd":"Jan 1","du":"Dämon","w":["use","cbt","test"],"q":85,"ln":46},{"n":"Ayofe🥳🥰","r":11,"c":490,"st":50,"im":65,"de":23,"ed":3,"ni":40,"ph":10,"pm":1,"e":["🔥","😂","🤔"],"ad":114,"fd":"Jan 1","du":"Renowned Oau","w":["students","class","oau"],"q":48,"ln":19},{"n":"ijogbonof oau","r":12,"c":488,"st":51,"im":39,"de":4,"ed":11,"ni":7,"ph":11,"pm":6,"e":["😂","😭","😹"],"ad":99,"fd":"Jan 1","du":"Renowned Oau","w":["don","guy","oau"],"q":51,"ln":5},{"n":"Tomiwa","r":13,"c":322,"st":134,"im":7,"de":8,"ed":9,"ni":1,"ph":15,"pm":9,"e":["😂","👇","😫"],"ad":77,"fd":"Jan 5","du":"Renowned Oau","w":["lie","hin","again"],"q":19,"ln":4},{"n":"Lee_mao 🥲🌚","r":14,"c":304,"st":62,"im":1,"de":2,"ed":1,"ni":3,"ph":9,"pm":7,"e":["🔥","🧸","🥲"],"ad":61,"fd":"May 7","du":"Renowned Oau","w":["oau","person","don"],"q":13,"ln":1},{"n":"Obaloluwa","r":15,"c":288,"st":41,"im":23,"de":42,"ed":6,"ni":7,"ph":15,"pm":9,"e":["🔥","😂","🚨"],"ad":90,"fd":"Jan 12","du":"Sir Hope","w":["kuriatina","couple","happy"],"q":13,"ln":10},{"n":"Precious ~[̲̅$̲̅(̲̅ ͡ಠ_ಠ)̲̅ OAU","r":16,"c":287,"st":12,"im":9,"de":4,"ed":4,"ni":7,"ph":9,"pm":7,"e":["😂","😭","💔"],"ad":60,"fd":"Jan 3","du":"Sir Hope","w":["omor","class","don"],"q":20,"ln":0},{"n":"Omotoso A Solomon","r":17,"c":283,"st":0,"im":24,"de":3,"ed":8,"ni":35,"ph":11,"pm":1,"e":["🔥","🙏","✨"],"ad":82,"fd":"Jan 5","du":"Renowned Oau","w":["sen","time","oau"],"q":91,"ln":10},{"n":"tøh Mhy","r":18,"c":279,"st":30,"im":7,"de":2,"ed":2,"ni":2,"ph":10,"pm":2,"e":["😂","🥲","🎉"],"ad":102,"fd":"Jan 1","du":"_CAMBRIDGESTORES_ Oau","w":["hbd","far","oau"],"q":19,"ln":3},{"n":"OLUWATOBILOBA💪","r":19,"c":260,"st":58,"im":2,"de":15,"ed":5,"ni":3,"ph":13,"pm":7,"e":["😂","🔥","😭"],"ad":78,"fd":"Jan 5","du":"Sir Hope","w":["oau","pearl","students"],"q":39,"ln":2},{"n":"Leo","r":20,"c":254,"st":110,"im":5,"de":2,"ed":0,"ni":0,"ph":13,"pm":7,"e":["😂","🔥","📌"],"ad":59,"fd":"Jan 12","du":"Renowned Oau","w":["guy","don","first"],"q":13,"ln":0},{"n":"LoluSWE","r":21,"c":252,"st":51,"im":3,"de":2,"ed":2,"ni":8,"ph":11,"pm":1,"e":["😂","🥲","🥷"],"ad":74,"fd":"Jan 1","du":"Leo","w":["today","group","guy"],"q":36,"ln":1},{"n":"Thessy Pearl Oau","r":22,"c":251,"st":16,"im":10,"de":1,"ed":4,"ni":0,"ph":10,"pm":7,"e":["🔥","💚","✨"],"ad":81,"fd":"Jan 6","du":"_CAMBRIDGESTORES_ Oau","w":["sen","class","time"],"q":8,"ln":22},{"n":"١٧","r":23,"c":241,"st":40,"im":3,"de":2,"ed":4,"ni":17,"ph":23,"pm":7,"e":["😂","😭","🏽"],"ad":55,"fd":"Jan 3","du":"Dämon","w":["person","omor","fit"],"q":48,"ln":0},{"n":"Samuel ☆","r":24,"c":240,"st":37,"im":5,"de":4,"ed":11,"ni":7,"ph":22,"pm":6,"e":["🔥","😭","🫩"],"ad":82,"fd":"Jan 4","du":"Convenant Swe","w":["assignment","sen","time"],"q":48,"ln":4},{"n":"Tiwa_Loluwa Swe","r":25,"c":240,"st":94,"im":28,"de":4,"ed":4,"ni":2,"ph":11,"pm":7,"e":["🔥","😂","😭"],"ad":71,"fd":"Jan 10","du":"Dämon","w":["system","happy","birthday"],"q":6,"ln":3},{"n":"Smile❤️💕","r":26,"c":221,"st":4,"im":9,"de":11,"ed":12,"ni":22,"ph":10,"pm":6,"e":["🧸","✍","🙏"],"ad":102,"fd":"Jan 6","du":"Renowned Oau","w":["class","today","group"],"q":3,"ln":5},{"n":"ë.m.œ.j.ī","r":27,"c":220,"st":34,"im":13,"de":2,"ed":9,"ni":0,"ph":14,"pm":7,"e":["🙏","😭","🙂"],"ad":70,"fd":"Jan 8","du":"Renowned Oau","w":["hwfa","test","guy"],"q":60,"ln":3},{"n":"AM","r":28,"c":204,"st":100,"im":0,"de":1,"ed":3,"ni":5,"ph":22,"pm":2,"e":["😭","🫩","😂"],"ad":81,"fd":"Jan 7","du":"Dämon","w":["fairs","stt","nigga"],"q":22,"ln":0},{"n":"Ashkun💪","r":29,"c":203,"st":16,"im":25,"de":5,"ed":3,"ni":11,"ph":15,"pm":1,"e":["🔥","🚀","🧸"],"ad":75,"fd":"Jan 8","du":"Ayofe🥳🥰","w":["class","oau","sen"],"q":15,"ln":11},{"n":"Chibike Oau","r":30,"c":194,"st":3,"im":50,"de":0,"ed":1,"ni":17,"ph":13,"pm":3,"e":["😭","😂","🙂"],"ad":62,"fd":"Jan 9","du":"Dämon","w":["today","course","cpe"],"q":4,"ln":4},{"n":"Honurable Bada","r":31,"c":169,"st":6,"im":71,"de":1,"ed":3,"ni":1,"ph":13,"pm":6,"e":["🔥","📍","✨"],"ad":84,"fd":"Jan 4","du":"Renowned Oau","w":["oau","group","students"],"q":54,"ln":75},{"n":"Jking7 Oau","r":32,"c":169,"st":12,"im":5,"de":5,"ed":8,"ni":4,"ph":9,"pm":1,"e":["😂","😪","🧸"],"ad":65,"fd":"Jan 9","du":"Renowned Oau","w":["class","oau","cpe"],"q":41,"ln":0},{"n":"Myst","r":33,"c":159,"st":7,"im":1,"de":5,"ed":3,"ni":6,"ph":11,"pm":1,"e":["😂","🔥","🥲"],"ad":55,"fd":"Jan 1","du":"Lee_mao 🥲🌚","w":["class","nor","cause"],"q":7,"ln":1},{"n":"Nafisat","r":34,"c":149,"st":3,"im":18,"de":12,"ed":12,"ni":4,"ph":9,"pm":6,"e":["🔥","🧸","📌"],"ad":40,"fd":"Jan 1","du":"k♡re","w":["time","venue","ict"],"q":32,"ln":4},{"n":"kjr","r":35,"c":149,"st":17,"im":2,"de":1,"ed":1,"ni":2,"ph":22,"pm":7,"e":["😂","🫩","😒"],"ad":52,"fd":"Jan 23","du":"_CAMBRIDGESTORES_ Oau","w":["don","sen","man"],"q":30,"ln":0},{"n":"Tanwa","r":36,"c":147,"st":29,"im":1,"de":7,"ed":0,"ni":15,"ph":13,"pm":1,"e":["🧸","😂","🙁"],"ad":33,"fd":"Jan 1","du":"_CAMBRIDGESTORES_ Oau","w":["class","person","self"],"q":1,"ln":0},{"n":"D1&OnlyElder","r":37,"c":143,"st":52,"im":0,"de":1,"ed":6,"ni":4,"ph":12,"pm":1,"e":["😂","😪","😒"],"ad":50,"fd":"Jan 4","du":"Renowned Oau","w":["name","course","use"],"q":10,"ln":1},{"n":"Emmanuel Lawal","r":38,"c":137,"st":1,"im":12,"de":7,"ed":5,"ni":0,"ph":8,"pm":1,"e":["🔥","🎉","🔸"],"ad":70,"fd":"Jan 5","du":"Abefe","w":["today","join","link"],"q":28,"ln":29},{"n":"ADEDAYO AYOMIDE","r":39,"c":132,"st":18,"im":2,"de":4,"ed":3,"ni":0,"ph":9,"pm":1,"e":["🔥","😂","🤧"],"ad":60,"fd":"Jan 5","du":"Mary 🧸","w":["happy","birthday","today"],"q":25,"ln":0},{"n":"Tiwa Software Oau","r":40,"c":120,"st":7,"im":0,"de":0,"ed":4,"ni":0,"ph":19,"pm":2,"e":["🎉","🥳","👀"],"ad":40,"fd":"Jan 9","du":"Renowned Oau","w":["happy","birthday","thing"],"q":2,"ln":0},{"n":"Lekan Swe","r":41,"c":113,"st":32,"im":1,"de":5,"ed":2,"ni":2,"ph":8,"pm":1,"e":["🥲","🧸","😒"],"ad":51,"fd":"Jan 8","du":"Renowned Oau","w":["oau","happy","birthday"],"q":9,"ln":0},{"n":"DAROZE✌️🇬🇧","r":42,"c":111,"st":21,"im":2,"de":1,"ed":2,"ni":4,"ph":8,"pm":2,"e":["😹","😒","🔥"],"ad":43,"fd":"Jan 10","du":"Renowned Oau","w":["don","guyy","time"],"q":17,"ln":0},{"n":"~~smile","r":43,"c":110,"st":2,"im":10,"de":3,"ed":3,"ni":4,"ph":10,"pm":1,"e":["😂","🙏","🌚"],"ad":40,"fd":"Jan 5","du":"Renowned Oau","w":["check","sen","morning"],"q":12,"ln":5},{"n":"Oyetohlani😍","r":44,"c":107,"st":6,"im":1,"de":2,"ed":2,"ni":1,"ph":15,"pm":7,"e":["🔥","🥲","😹"],"ad":55,"fd":"Feb 21","du":"_CAMBRIDGESTORES_ Oau","w":["students","anyone","must"],"q":31,"ln":2},{"n":"Prime","r":45,"c":104,"st":18,"im":1,"de":1,"ed":3,"ni":1,"ph":8,"pm":1,"e":["🔥","😂","🫵"],"ad":53,"fd":"Jan 7","du":"Renowned Oau","w":["class","manual","think"],"q":17,"ln":1},{"n":"Omotoso Oau","r":46,"c":103,"st":3,"im":7,"de":0,"ed":3,"ni":11,"ph":21,"pm":8,"e":["🔥","⚡","😎"],"ad":29,"fd":"Aug 7","du":"Sir Hope","w":["group","time","man"],"q":17,"ln":2},{"n":"Lee_mao","r":47,"c":92,"st":5,"im":0,"de":0,"ed":0,"ni":0,"ph":21,"pm":4,"e":["🧸","✓","🩶"],"ad":16,"fd":"Apr 5","du":"_CAMBRIDGESTORES_ Oau","w":["fit","time","never"],"q":2,"ln":0},{"n":"ӍØĐⱤɆĐ","r":48,"c":91,"st":11,"im":7,"de":0,"ed":5,"ni":2,"ph":20,"pm":2,"e":["😂","😭","🔥"],"ad":36,"fd":"Jan 16","du":"Light","w":["year","ski","director"],"q":20,"ln":23},{"n":"Kafilat Swe","r":49,"c":90,"st":12,"im":0,"de":2,"ed":1,"ni":2,"ph":19,"pm":8,"e":["😭","😒","🤧"],"ad":22,"fd":"Jan 12","du":"Leo","w":["group","those","thursday"],"q":2,"ln":0},{"n":"Rasaq Edulight","r":50,"c":76,"st":42,"im":2,"de":1,"ed":1,"ni":3,"ph":12,"pm":7,"e":["🧸","😂","🥲"],"ad":37,"fd":"Jan 8","du":"Tomiwa","w":["pearl","oau","holding"],"q":15,"ln":0},{"n":"₮Ɇ₴Ɏ✓🩶 Oau","r":51,"c":74,"st":7,"im":5,"de":8,"ed":1,"ni":1,"ph":11,"pm":7,"e":["🔥","🪀","😂"],"ad":33,"fd":"Jan 1","du":"_CAMBRIDGESTORES_ Oau","w":["oau","ict","hall"],"q":11,"ln":5},{"n":"Lammy😎","r":52,"c":74,"st":8,"im":1,"de":2,"ed":5,"ni":1,"ph":12,"pm":1,"e":["🔥","😂","🙌"],"ad":40,"fd":"Jan 9","du":"_CAMBRIDGESTORES_ Oau","w":["register","never","manual"],"q":8,"ln":0},{"n":"lightening⚡","r":53,"c":70,"st":11,"im":2,"de":1,"ed":1,"ni":0,"ph":9,"pm":1,"e":["😭","😹","🥲"],"ad":24,"fd":"Jan 10","du":"Light","w":["tutorial","mth","omo"],"q":10,"ln":0},{"n":"Soji","r":54,"c":69,"st":0,"im":0,"de":3,"ed":5,"ni":5,"ph":13,"pm":1,"e":["🤨"],"ad":18,"fd":"Jan 1","du":"D1&OnlyElder","w":["person","attendance","think"],"q":14,"ln":0},{"n":"Josh💔🌚","r":55,"c":68,"st":5,"im":1,"de":0,"ed":1,"ni":3,"ph":15,"pm":1,"e":["😭","🧸","😑"],"ad":34,"fd":"Jan 8","du":"k♡re","w":["happy","birthday","sen"],"q":16,"ln":1},{"n":"Virginboy","r":56,"c":65,"st":6,"im":1,"de":5,"ed":2,"ni":1,"ph":10,"pm":2,"e":["🎂","🎉","❤"],"ad":32,"fd":"Jan 13","du":"Dämon","w":["mgl","brr","omoh"],"q":9,"ln":0},{"n":"Kozy","r":57,"c":63,"st":9,"im":3,"de":0,"ed":0,"ni":1,"ph":22,"pm":7,"e":["😂","🏾","🧸"],"ad":32,"fd":"Jan 4","du":"Renowned Oau","w":["time","ham","olamide"],"q":11,"ln":0},{"n":"Precious Gift","r":58,"c":51,"st":17,"im":1,"de":4,"ed":1,"ni":0,"ph":22,"pm":7,"e":["😭","😔","🔥"],"ad":21,"fd":"Jan 5","du":"LoluSWE","w":[],"q":2,"ln":0},{"n":"Adeyemi Csc","r":59,"c":48,"st":6,"im":3,"de":0,"ed":2,"ni":9,"ph":8,"pm":6,"e":["🔥","💼","🚀"],"ad":26,"fd":"Jan 1","du":"Renowned Oau","w":["flutter","day","app"],"q":12,"ln":9},{"n":"David Software OAU","r":60,"c":46,"st":2,"im":0,"de":0,"ed":0,"ni":3,"ph":11,"pm":7,"e":["🥲","🔥","🙏"],"ad":23,"fd":"Jan 14","du":"Convenant Swe","w":["group"],"q":11,"ln":0},{"n":"Jason","r":61,"c":43,"st":0,"im":11,"de":3,"ed":1,"ni":0,"ph":22,"pm":8,"e":["🔥","🥳","👊"],"ad":24,"fd":"Jan 26","du":"Mary 🧸","w":["oau","tarra","step"],"q":12,"ln":11},{"n":"Tommy 😪","r":62,"c":41,"st":1,"im":3,"de":6,"ed":0,"ni":0,"ph":11,"pm":2,"e":["🔥","😂","🥲"],"ad":28,"fd":"Jan 9","du":"Obaloluwa","w":["gate"],"q":1,"ln":0},{"n":"Kenzy","r":63,"c":38,"st":2,"im":0,"de":0,"ed":0,"ni":0,"ph":18,"pm":1,"e":["😭","💁","🏾"],"ad":16,"fd":"Jan 16","du":"_CAMBRIDGESTORES_ Oau","w":["course","signed","stamped"],"q":19,"ln":0},{"n":"Drayst","r":64,"c":36,"st":11,"im":0,"de":0,"ed":2,"ni":0,"ph":15,"pm":9,"e":["😂"],"ad":13,"fd":"Aug 8","du":"Tomiwa","w":[],"q":4,"ln":0},{"n":"Y.D.G.","r":65,"c":34,"st":7,"im":0,"de":1,"ed":0,"ni":1,"ph":9,"pm":6,"e":["🥳","😮","💨"],"ad":24,"fd":"Jan 1","du":"Lee_mao","w":[],"q":1,"ln":0},{"n":"Maryam (Ummu Anas)","r":66,"c":33,"st":1,"im":1,"de":5,"ed":1,"ni":0,"ph":15,"pm":1,"e":["🙄","🧸","👏"],"ad":12,"fd":"Jan 7","du":"Samkiel","w":[],"q":2,"ln":0},{"n":"Criss","r":67,"c":32,"st":7,"im":0,"de":0,"ed":2,"ni":2,"ph":10,"pm":7,"e":["🔥","🤲","🏽"],"ad":27,"fd":"Jan 4","du":"Convenant Swe","w":[],"q":11,"ln":1},{"n":"MIDE","r":68,"c":32,"st":0,"im":1,"de":0,"ed":0,"ni":1,"ph":9,"pm":3,"e":["🔥","😂","📍"],"ad":18,"fd":"Jan 14","du":"Samuel ☆","w":["test","tpd"],"q":11,"ln":0},{"n":"Mary Cpe","r":69,"c":30,"st":2,"im":6,"de":0,"ed":0,"ni":0,"ph":9,"pm":10,"e":["🙏"],"ad":19,"fd":"Mar 14","du":"Abefe","w":["group","birthday","those"],"q":2,"ln":1},{"n":"OLA_MIDE","r":70,"c":29,"st":5,"im":0,"de":0,"ed":0,"ni":3,"ph":13,"pm":9,"e":["🎉","🔥","🫶"],"ad":18,"fd":"Apr 22","du":"Tiwa_Loluwa Swe","w":["brr","oau","brother"],"q":1,"ln":1},{"n":"Abraham Oau","r":71,"c":18,"st":1,"im":3,"de":1,"ed":0,"ni":0,"ph":20,"pm":3,"e":["🔥","😭","🔄"],"ad":11,"fd":"Jan 17","du":"Renowned Oau","w":["move","hard","difficulty"],"q":0,"ln":3},{"n":"💞🥰~wùmï😍💕","r":72,"c":16,"st":0,"im":1,"de":0,"ed":0,"ni":0,"ph":15,"pm":3,"e":["📝","🎂"],"ad":11,"fd":"Feb 6","du":"Dämon","w":["olamide","david","samuel"],"q":4,"ln":0},{"n":"Big Fave","r":73,"c":15,"st":1,"im":0,"de":0,"ed":1,"ni":2,"ph":19,"pm":5,"e":["❤","🫂","🎉"],"ad":5,"fd":"Mar 5","du":"Convenant Swe","w":[],"q":4,"ln":0},{"n":"Erioluwa","r":74,"c":13,"st":2,"im":0,"de":1,"ed":0,"ni":0,"ph":16,"pm":1,"e":["🔥","😭"],"ad":9,"fd":"Jan 15","du":"MIDE","w":[],"q":2,"ln":0},{"n":"Pzee","r":75,"c":12,"st":0,"im":0,"de":1,"ed":0,"ni":0,"ph":16,"pm":1,"e":["😂"],"ad":10,"fd":"Jan 9","du":"Abefe","w":["olamide"],"q":3,"ln":0},{"n":"</>","r":76,"c":11,"st":0,"im":0,"de":0,"ed":0,"ni":1,"ph":12,"pm":2,"e":["🔥","🧸","🤝"],"ad":6,"fd":"Jan 21","du":"_CAMBRIDGESTORES_ Oau","w":[],"q":0,"ln":0},{"n":"🥀 🚶‍♂️","r":77,"c":10,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":8,"pm":1,"e":[],"ad":4,"fd":"Jan 2","du":"Renowned Oau","w":["boss"],"q":3,"ln":0},{"n":"Tobi Oau","r":78,"c":10,"st":0,"im":2,"de":2,"ed":0,"ni":0,"ph":19,"pm":9,"e":["🔥"],"ad":6,"fd":"Jan 21","du":"Samkiel","w":["olamide","david","emmanuel"],"q":1,"ln":1},{"n":"Mukhtech","r":79,"c":10,"st":1,"im":0,"de":0,"ed":0,"ni":0,"ph":21,"pm":3,"e":["🔥","😒","😏"],"ad":3,"fd":"Jan 25","du":"Renowned Oau","w":["bed","space","sale"],"q":0,"ln":0},{"n":"Bhig Fave","r":80,"c":8,"st":1,"im":0,"de":1,"ed":0,"ni":0,"ph":11,"pm":6,"e":[],"ad":6,"fd":"May 26","du":"Mary 🧸","w":[],"q":3,"ln":0},{"n":"Micheal Swe","r":81,"c":7,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":8,"pm":1,"e":[],"ad":4,"fd":"Jan 29","du":"Sir Hope","w":[],"q":5,"ln":0},{"n":"Albertyyy","r":82,"c":7,"st":1,"im":5,"de":0,"ed":0,"ni":0,"ph":14,"pm":7,"e":["🔥","✊","👑"],"ad":6,"fd":"Apr 22","du":"Dämon","w":[],"q":3,"ln":4},{"n":"Offishall Wife","r":83,"c":7,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":11,"pm":5,"e":["✓","🩶"],"ad":5,"fd":"May 1","du":"Thessy Pearl Oau","w":["olamide","akinsola","favour"],"q":0,"ln":1},{"n":"Hav","r":84,"c":5,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":11,"pm":6,"e":[],"ad":2,"fd":"Jan 4","du":"k♡re","w":[],"q":1,"ln":0},{"n":"Cyril","r":85,"c":5,"st":0,"im":0,"de":2,"ed":0,"ni":0,"ph":13,"pm":4,"e":[],"ad":3,"fd":"Jan 15","du":"tøh Mhy","w":[],"q":0,"ln":0},{"n":"Meta AI","r":86,"c":5,"st":0,"im":0,"de":1,"ed":0,"ni":0,"ph":22,"pm":2,"e":["😊","😅","💻"],"ad":3,"fd":"Feb 2","du":"Light","w":["logic"],"q":3,"ln":0},{"n":"Justˢᵖⁱᵈʸʸʸ","r":87,"c":5,"st":0,"im":0,"de":1,"ed":0,"ni":0,"ph":10,"pm":5,"e":["🥳","✓","🩶"],"ad":4,"fd":"Feb 2","du":"OLUWATOBILOBA💪","w":[],"q":0,"ln":0},{"n":"Bhig Fave Oau","r":88,"c":4,"st":2,"im":1,"de":0,"ed":0,"ni":0,"ph":13,"pm":1,"e":[],"ad":3,"fd":"Jan 12","du":"Omotoso A Solomon","w":[],"q":1,"ln":0},{"n":"Oreoluwa","r":89,"c":4,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":13,"pm":1,"e":[],"ad":4,"fd":"Jan 15","du":"Thessy Pearl Oau","w":["olamide","david"],"q":0,"ln":0},{"n":"Tobyyy✨","r":90,"c":4,"st":0,"im":2,"de":0,"ed":0,"ni":0,"ph":15,"pm":2,"e":["🎊","🎂","🥳"],"ad":3,"fd":"Feb 22","du":"_CAMBRIDGESTORES_ Oau","w":[],"q":0,"ln":0},{"n":"Lumi","r":91,"c":4,"st":0,"im":0,"de":0,"ed":0,"ni":1,"ph":12,"pm":4,"e":[],"ad":3,"fd":"Apr 25","du":"Smile❤️💕","w":[],"q":0,"ln":0},{"n":".","r":92,"c":3,"st":0,"im":0,"de":1,"ed":0,"ni":0,"ph":10,"pm":5,"e":[],"ad":2,"fd":"Feb 24","du":"ӍØĐⱤɆĐ","w":[],"q":0,"ln":0},{"n":"Feranmi","r":93,"c":2,"st":1,"im":0,"de":0,"ed":0,"ni":1,"ph":1,"pm":2,"e":[],"ad":2,"fd":"Feb 5","du":"Precious ~[̲̅$̲̅(̲̅ ͡ಠ_ಠ)̲̅ OAU","w":["olamide","david","emmanuel"],"q":0,"ln":0},{"n":"Frank Swe","r":94,"c":2,"st":0,"im":0,"de":1,"ed":0,"ni":0,"ph":13,"pm":4,"e":[],"ad":1,"fd":"Apr 22","du":"١٧","w":[],"q":0,"ln":0},{"n":"Collins swe","r":95,"c":2,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":11,"pm":4,"e":["🙏"],"ad":1,"fd":"Apr 25","du":null,"w":[],"q":0,"ln":0},{"n":"ʜᴀʀʟᴏᴡ 🏀🕸️💕","r":96,"c":2,"st":0,"im":1,"de":0,"ed":0,"ni":0,"ph":10,"pm":6,"e":["🚨"],"ad":2,"fd":"Jun 10","du":"Samuel ☆","w":[],"q":0,"ln":0},{"n":"...Bigwinner","r":97,"c":1,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":12,"pm":1,"e":[],"ad":1,"fd":"Jan 15","du":null,"w":[],"q":0,"ln":0},{"n":"Timi","r":98,"c":1,"st":0,"im":0,"de":0,"ed":0,"ni":0,"ph":9,"pm":1,"e":[],"ad":1,"fd":"Jan 17","du":null,"w":[],"q":0,"ln":0},{"n":"Minizi","r":99,"c":1,"st":0,"im":0,"de":1,"ed":0,"ni":0,"ph":14,"pm":4,"e":[],"ad":1,"fd":"Apr 22","du":null,"w":[],"q":0,"ln":0}];
+const TOTAL = PEOPLE.reduce((s,p)=>s+p.c,0);
+const BY = Object.fromEntries(PEOPLE.map(p=>[p.n,p]));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hr = h => (h%12||12)+(h<12?'am':'pm');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function hue(s){let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return h}
+function ini(s){
+  const w=s.replace(/_/g,' ').split(/\s+/).map(x=>(x.match(/\p{L}|\p{N}/u)||[''])[0]).filter(Boolean);
+  const t=(w[0]||s[0]||'?')+(w.length>1&&!/^oau$|^swe$/i.test(s.split(/\s+/).pop())?w[1]:'');
+  return t.toUpperCase();
+}
+const av=(n,sz)=>`<span class="av" style="--h:${hue(n)};${sz?`--sz:${sz}`:''}" aria-hidden="true">${esc(ini(n))}</span>`;
+const cnt=(to,opt={})=>`<span class="count" data-to="${to}" data-dec="${opt.dec||0}" data-suf="${opt.suf||''}" data-pre="${opt.pre||''}">${opt.pre||''}${opt.dec?Number(to).toFixed(opt.dec):fmt(to)}${opt.suf||''}</span>`;
+const spark=(x,y,s,dl,t)=>`<svg class="spark" style="left:${x};top:${y};--s:${s}px;--dl:${dl}s;--t:${t||3.2}s" viewBox="0 0 40 60" aria-hidden="true"><defs><linearGradient id="sg${x}${y}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f7ff"/><stop offset=".45" stop-color="#6fb6ff"/><stop offset=".7" stop-color="#ffb36b"/><stop offset="1" stop-color="#3b62ff"/></linearGradient></defs><path d="M20 0C21.5 22 24 27 40 30C24 33 21.5 38 20 60C18.5 38 16 33 0 30C16 27 18.5 22 20 0Z" fill="url(#sg${x}${y})"/></svg>`;
+let rvIdx=0; const rv=()=>`rv" data-d="${rvIdx++}`;
+
+const T={ /* accent + aurora colours */
+  lime:{acc:'var(--lime)',a:['#1f7a3a','#6f4dff','#ff5a5f']},
+  lav:{acc:'var(--lav)',a:['#4b2cff','#1fb5a8','#ff6ad5']},
+  salmon:{acc:'var(--salmon)',a:['#ff5a3c','#6a2cff','#ffb347']},
+  sun:{acc:'var(--sun)',a:['#ff8a00','#d4f27a','#ff4d8d']},
+  mint:{acc:'var(--mint)',a:['#00a3a3','#3d5afe','#a6ff7a']},
+  pink:{acc:'var(--pink)',a:['#ff3fa4','#7b4dff','#ffb86b']},
+};
+
+const months=[3558,2630,1292,1199,976,2474,2396,590,1497,484,601,332];
+const hours=[275,184,75,84,34,40,108,315,1072,1643,1599,1604,1459,1504,791,1421,1110,436,561,564,717,950,993,490];
+const topY=PEOPLE.slice(0,5), r1=PEOPLE[0];
+const awards=[
+ [['Class Mom','Mary 🧸','35 “good morning”s and 31 documents shared'],['Chat Reviver','Samkiel','Brought a dead chat back to life 46 times'],['Link Plug','Honurable Bada','75 messages with links'],['Question Master','k♡re','162 messages with a question']],
+ [['The Editor','Dämon','Edited 37 messages'],['The Ghost','Obaloluwa','Deleted 42 messages 👀'],['The Essayist','Emmanuel Lawal','143 characters per message on average'],['Admin Hammer','_CAMBRIDGESTORES_ Oau',"Deleted 53 other people's messages"]],
+];
+
+function holoCard(p,label){
+  const pct=(p.c/TOTAL*100);
+  return `<div class="holo">
+    <div class="main">
+      <div class="av" aria-hidden="true">${esc(ini(p.n))}</div>
+      <div class="who">${esc(p.n)}</div>
+      <hr>
+      <div class="st"><div><small>Share of chat</small><b>${cnt(pct.toFixed(pct<1?2:1),{dec:pct<1?2:1,suf:'%'})}</b></div><div><small>Messages</small><b>${cnt(p.c)}</b></div></div>
+    </div>
+    <div class="side"><span class="w">DEVCORE WRAPPED '26</span><span class="r">${label}</span></div>
+  </div>`;
+}
+
+const S=[];
+const add=(theme,share,fn,opts={})=>{rvIdx=0;S.push({theme,share,html:fn(),...opts})};
+
+add('lime',"DevCore '23 Wrapped 2026 is here 🎁",()=>`
+  ${spark('78%','14%',46,0)}${spark('8%','62%',30,-1.2,2.6)}${spark('84%','70%',36,-2)}
+  <span class="tag ${rv()}">SWE '23 · OAU</span>
+  <h1 class="wide h1 ${rv()}">DevCore<br>'23</h1>
+  <div class="cond ${rv()}" style="font-size:min(19cqw,10cqh);color:var(--ink)">2026 WRAPPED</div>
+  <p class="sub ${rv()}">One group chat. A whole year of tests, birthdays, stickers and “is class holding?”</p>
+  <p class="note ${rv()}">Tap the right side to go forward, the left side to go back.</p>`,{center:false});
+
+add('lime',`Our class sent ${fmt(TOTAL)} messages in 2026 😭`,()=>`
+  <p class="h3 wide ${rv()}" style="font-size:min(7.5cqw,4cqh)">Absolutely unserious</p>
+  <div class="big ${rv()}">${cnt(TOTAL)}</div>
+  <p class="h2 wide ${rv()}" style="font-size:min(8.4cqw,4.6cqh)">messages sent</p>
+  <p class="sub ${rv()}">From 99 people. Over 121,000 words. Active on 312 of 337 days.</p>`,{center:true});
+
+add('salmon','We changed the group name 5 times in 38 hours 💀',()=>`
+  <span class="tag ${rv()}">Feb 12 – 14</span>
+  <h2 class="wide h2 ${rv()}">5 names in 38 hours</h2>
+  <div class="names">
+    ${["CodeCraft Engineers 👨‍💻","CodeCraft 👨‍💻","SOFTWARE ENGINEERS 😎😎","Neutrotechne '23"].map(n=>`<span class="old ${rv()}">${n}</span>`).join('')}
+    <span class="chip-holo ${rv()}">DevCore '23</span>
+  </div>
+  <div class="bub ${rv()}"><cite>Renowned Oau</cite>Na sampling method we use decide this group name 😂<time>Feb 14</time></div>
+  <div class="bub me hs ${rv()}"><cite>D1&amp;OnlyElder</cite>I don tire with all of you sef, why una dey change name everyday<time>Feb 14</time></div>`);
+
+add('salmon',`Our top yappers of 2026: ${topY.map(p=>p.n).join(', ')}`,()=>`
+  <div class="rainbow" aria-hidden="true"></div>
+  <h2 class="wide h2 ${rv()}" style="text-align:center">Your top yappers</h2>
+  <ol class="rank">${topY.map((p,i)=>{const sz=[19,16.5,14.5,13,11.5][i];return `<li class="${rv()}"><span class="n">${i+1}</span><span class="tile" style="--h:${hue(p.n)};--sz:min(${sz*1.25}cqw,${sz*0.62}cqh)">${esc(ini(p.n))}</span><span class="t"><span class="nm">${esc(p.n)}</span><span class="by">${cnt(p.c)} messages</span></span></li>`}).join('')}</ol>`);
+
+add('lav',`Top yapper of 2026: ${r1.n} with ${fmt(r1.c)} messages 👑`,()=>`
+  ${spark('86%','15%',40,0)}${spark('6%','48%',34,-1.4,2.8)}${spark('80%','76%',52,-2.2)}${spark('2%','80%',26,-.6,2.4)}
+  <h2 class="wide h2 ${rv()}" style="text-align:center">Your top yapper</h2>
+  <p class="sub hs ${rv()}" style="text-align:center;align-self:center">${esc(r1.n)} sent 1 in every 13 messages this year.</p>
+  <div class="${rv()}" style="display:flex">${holoCard(r1,'#1 TOP YAPPER')}</div>`,{center:false});
+
+add('mint','January was our loudest month. October went dead quiet.',()=>`
+  <span class="tag ${rv()}">Month by month</span>
+  <h2 class="wide h2 ${rv()}">January went crazy</h2>
+  <div class="chart ${rv()}" role="img" aria-label="Messages per month, January highest at 3,558, October lowest at 484">${months.map((v,i)=>`<div class="c"><span class="${i===0?'hi':''}" style="--h:${(v/3558*100).toFixed(1)}%;--i:${i}"></span><em>${MON[i][0]}</em></div>`).join('')}</div>
+  <p class="sub ${rv()}">${cnt(3558)} messages in January. Just 484 in October.</p>
+  <p class="note ${rv()}">December only counts up to the 3rd.</p>`);
+
+add('pink','Busiest day of the year: June 16, 474 messages of pure confusion',()=>`
+  <span class="tag ${rv()}">Busiest day of the year</span>
+  <div class="cond ${rv()}" style="font-size:min(25cqw,13cqh);color:var(--acc)">June 16</div>
+  <div style="display:flex;align-items:baseline;gap:12px" class="${rv()}"><span class="big" style="font-size:min(17cqw,9cqh)">${cnt(474)}</span><span class="sub" style="font-weight:800">messages</span></div>
+  <p class="note ${rv()}">Nobody knew how the submission was supposed to work.</p>
+  <div class="bub ${rv()}"><cite>Convenant Swe</cite>but how are we going to submit? online or???<time>9:46am</time></div>
+  <div class="bub me ${rv()}"><cite>Lee_mao 🥲🌚</cite>I swear nah you dey confuse us<time>9:01am</time></div>`);
+
+add('sun','July 5, 10pm: 218 messages in one hour. Test season hit different.',()=>`
+  <span class="tag ${rv()}">July 5 · 10pm to 11pm</span>
+  <div class="big ${rv()}">${cnt(218)}</div>
+  <h2 class="wide h2 ${rv()}">messages in one hour</h2>
+  <p class="note ${rv()}">Test season arrived and the whole chat panicked about SEN slides.</p>
+  <div class="bub ${rv()}"><cite>Light</cite>See as group full tonight 😂😂💔<time>10:14pm</time></div>
+  <div class="bub me ${rv()}"><cite>LoluSWE</cite>Funnier thing is, someone hasn’t seen a slide this semester 😂<time>10:17pm</time></div>`);
+
+add('lav','Peak hour was 9am, but 652 messages went out between midnight and 5am 🦉',()=>`
+  <span class="tag ${rv()}">When the chat was awake</span>
+  <h2 class="wide h2 ${rv()}">Peak hour: 9am</h2>
+  <div class="chart ${rv()}" style="gap:2px;height:16cqh" role="img" aria-label="Messages per hour, peak at 9am">${hours.map((v,i)=>`<div class="c"><span class="${i===9?'hi':''}" style="--h:${(v/1643*100).toFixed(1)}%;--i:${i/2}"></span><em>${i%6===0?hr(i):''}</em></div>`).join('')}</div>
+  <p class="sub ${rv()}">${cnt(652)} messages between midnight and 5am. The 3am crew:</p>
+  <div class="ppl">${[['Dämon',97],['Convenant Swe',87],['Samkiel',74]].map(([n,v])=>`<div class="p ${rv()}">${av(n,'40px')}<span class="nm">${esc(n)}</span><span class="v">${cnt(v)}</span></div>`).join('')}</div>`);
+
+add('salmon','We sent 3,469 stickers this year. Words were not enough.',()=>`
+  <div class="rainbow" aria-hidden="true" style="top:auto;bottom:-52cqh;left:-30cqw"></div>
+  <span class="tag ${rv()}">Words were not enough</span>
+  <div class="big ${rv()}">${cnt(3469)}</div>
+  <h2 class="wide h2 ${rv()}">stickers sent</h2>
+  <div class="pola">${[['Renowned Oau',589,'-7deg','2%','0'],['Light',447,'5deg','30%','8cqh'],['Convenant Swe',315,'-3deg','56%','1cqh']].map(([n,v,r,l,t],i)=>`<div class="card" style="--r:${r};left:${l};top:${t};--d:${i};--h:${hue(n)}"><div class="ph">${esc(ini(n))}</div><b>${esc(n)}</b><span>${v} stickers</span></div>`).join('')}</div>
+  <p class="note ${rv()}">That’s nearly <b>1 in every 5 messages</b>. Plus 958 images and only 32 voice notes.</p>`);
+
+add('sun','😂 was our emoji of the year, used 1,465 times',()=>`
+  <span class="tag ${rv()}" style="align-self:center">Emoji of the year</span>
+  <div class="emo-hero ${rv()}" aria-hidden="true">😂</div>
+  <div class="big ${rv()}" style="font-size:min(20cqw,11cqh)">${cnt(1465)}</div>
+  <p class="sub ${rv()}" style="font-weight:800">times. Nothing else came close.</p>
+  <div class="emo-row ${rv()}">${[['🔥',1007],['😭',432],['🥲',246],['🧸',181]].map(([e,v])=>`<div><b>${e}</b><span>${fmt(v)}</span></div>`).join('')}</div>
+  <p class="note ${rv()}">Ayofe🥳🥰 sent <b>601</b> emojis alone. Precious laughed the most, with 241 😂 🤣 and 😭.</p>`,{center:true});
+
+add('mint','Our class vocabulary: abeg (299), bro (243), omo (231)',()=>`
+  <h2 class="wide h2 ${rv()}">The class vocabulary</h2>
+  <ol class="rank">${[['abeg',299,'Lee_mao said it 29 times'],['bro',243,'_CAMBRIDGESTORES_ said it 47 times'],['omo',231,'Convenant Swe said it 48 times'],['test',225,'Never a good sign'],['assignment',219,'Also never a good sign']].map(([w,v,b],i)=>`<li class="${rv()}" style="margin-bottom:1.3cqh"><span class="n">${i+1}</span><span></span><span class="t"><span class="nm" style="font-size:min(${i?7.4:9}cqw,${i?4:4.9}cqh)">“${w}”</span><span class="by">${cnt(v)}× · ${esc(b)}</span></span></li>`).join('')}</ol>
+  <p class="note ${rv()}">And someone asked if <b>class was holding</b> 33 times.</p>`);
+
+awards.forEach((grp,gi)=>add(gi?'pink':'lav',`DevCore Awards 2026: ${grp.map(a=>`${a[0]}: ${a[1]}`).join(' · ')}`,()=>`
+  <span class="tag ${rv()}">The DevCore Awards · ${gi+1} of 2</span>
+  <h2 class="wide h2 ${rv()}">${gi?'And the chaos awards':'And the award goes to'}</h2>
+  <div class="ppl" style="gap:2.4cqh">${grp.map(([l,n,w])=>`<div class="p ${rv()}" style="grid-template-columns:auto 1fr">${av(n,'min(13cqw,7cqh)')}<span style="min-width:0"><span class="lbl">${l}</span><span class="nm" style="display:block;font-size:min(5.6cqw,3cqh)">${esc(n)}</span><span class="why">${esc(w)}</span></span></div>`).join('')}</div>`));
+
+add('salmon','Duo of the year: Renowned Oau × _CAMBRIDGESTORES_ Oau',()=>`
+  ${spark('82%','16%',38,-1)}${spark('8%','30%',28,-2.2,2.6)}
+  <span class="tag ${rv()}">Duo of the year</span>
+  <div class="duo ${rv()}">${av('Renowned Oau')}<span class="x">×</span>${av('_CAMBRIDGESTORES_ Oau')}</div>
+  <h2 class="wide h3 ${rv()}" style="font-size:min(6.6cqw,3.6cqh)">Renowned Oau ×<br>_CAMBRIDGESTORES_ Oau</h2>
+  <div style="display:flex;align-items:baseline;gap:12px" class="${rv()}"><span class="big" style="font-size:min(20cqw,11cqh)">${cnt(200)}</span><span class="sub" style="font-weight:800">rapid-fire replies</span></div>
+  <p class="note ${rv()}">Replying to each other within 2 minutes. Runners-up: Light × Renowned Oau with <b>166</b>.</p>`,{center:true});
+
+add('lime','Also in 2026: 97 forwarded attendance lists, 219 birthday wishes, 354 deleted messages',()=>`
+  <span class="tag ${rv()}">Other things that happened</span>
+  <h2 class="wide h2 ${rv()}">By the numbers</h2>
+  <div class="grid6">${[[97,'attendance list forwards','Copy, paste, add your name'],[219,'birthday wishes','May 25 alone had 25'],[354,'messages deleted','We will never know'],[351,'messages edited','Typos happen'],[332,'bot messages','Samkiel Bot V3 stayed busy'],[76,'day streak','Longest run without a quiet day']].map(([v,l,s])=>`<div class="${rv()}"><b>${cnt(v)}</b><span>${l}</span><small>${s}</small></div>`).join('')}</div>`);
+
+add('mint','First message of 2026: “Happy new yr everyone”. Latest: “is the class holding or not?”',()=>`
+  <span class="tag ${rv()}">How it started · how it’s going</span>
+  <div class="bub ${rv()}"><cite>Myst</cite>Happy new yr everyone 🎆<time>Jan 1 · 12:06am</time></div>
+  <div class="bub me hs ${rv()}"><cite>Soji</cite>Happy new year everyone<time>Jan 1 · 12:07am</time></div>
+  <p class="note ${rv()}" style="align-self:center;text-align:center">· · · ${fmt(TOTAL-3)} messages later · · ·</p>
+  <div class="bub ${rv()}"><cite>Convenant Swe</cite>mehn, una for this gc dawgg<time>Dec 3 · 10:33am</time></div>
+  <div class="bub me ${rv()}" style="font-size:min(6cqw,3.3cqh);font-weight:800"><cite>Convenant Swe</cite>is the class holding or not?<time>Dec 3 · 10:38am</time></div>
+  <h2 class="wide h3 ${rv()}">Some things never change.</h2>`);
+
+add('lav',"That's a wrap on DevCore '23 2026 🎁",()=>`
+  ${spark('80%','12%',44,0)}${spark('10%','22%',30,-1.6,2.6)}${spark('86%','62%',34,-2.4)}${spark('6%','74%',40,-.8)}
+  <span class="tag ${rv()}">That’s a wrap</span>
+  <h1 class="wide h1 ${rv()}">Now find yourself.</h1>
+  <p class="sub ${rv()}">All 99 of us get a personal card. Search your name to see your rank, your stickers, your 3am messages and more.</p>
+  <div class="btns ${rv()}"><button class="cta" type="button" data-act="find">Find my Wrapped</button><button class="cta ghost" type="button" data-act="replay">Watch again</button></div>
+  <p class="note ${rv()}" style="font-size:12px">Made from the DevCore '23 WhatsApp export, Jan 1 to Dec 3, 2026. Counts and short quotes only. No phone or matric numbers.</p>`,{center:true,final:true});
+
+/* ---------- engine ---------- */
+const stage=document.getElementById('stage'), slidesEl=document.getElementById('slides'), barsEl=document.getElementById('bars');
+const aura=t=>`<div class="aura" aria-hidden="true"><i style="--a1:${T[t].a[0]}"></i><i style="--a2:${T[t].a[1]}"></i><i style="--a3:${T[t].a[2]}"></i></div>`;
+S.forEach((s,i)=>{
+  const el=document.createElement('section');
+  el.className='slide'+(s.center?' center':'');
+  el.style.setProperty('--acc',T[s.theme].acc);
+  el.style.setProperty('--a1',T[s.theme].a[0]);el.style.setProperty('--a2',T[s.theme].a[1]);el.style.setProperty('--a3',T[s.theme].a[2]);
+  el.setAttribute('aria-label',`Slide ${i+1} of ${S.length}`);
+  el.innerHTML=aura(s.theme)+s.html;
+  slidesEl.appendChild(el);
+  const b=document.createElement('i');b.innerHTML='<b></b>';barsEl.appendChild(b);
+});
+document.querySelectorAll('[data-d]').forEach(el=>el.style.setProperty('--d',el.dataset.d));
+const slideEls=[...slidesEl.children], barEls=[...barsEl.children];
+const DUR=7500;
+let cur=-1, elapsed=0, last=performance.now(), paused=false, overlay=0;
+
+function countUp(root){
+  root.querySelectorAll('.count').forEach(el=>{
+    const to=parseFloat(el.dataset.to), dec=+el.dataset.dec, pre=el.dataset.pre, suf=el.dataset.suf;
+    const show=v=>el.textContent=pre+(dec?v.toFixed(dec):fmt(v))+suf;
+    if(reduce){show(to);return}
+    const start=dec?Math.min(1,to):1, dur=Math.min(2200,900+Math.log10(to+1)*380), delay=420;
+    show(start);
+    const t0=performance.now()+delay; cancelAnimationFrame(el._r);
+    const step=now=>{const p=Math.max(0,Math.min(1,(now-t0)/dur));const e=1-Math.pow(1-p,4);show(start+(to-start)*e);if(p<1)el._r=requestAnimationFrame(step)};
+    el._r=requestAnimationFrame(step);
+  });
+}
+function go(i){
+  i=Math.max(0,Math.min(S.length-1,i)); if(i===cur)return;
+  const dir=i>cur;
+  slideEls.forEach((el,j)=>{el.classList.toggle('on',j===i);el.classList.toggle('past',j<i)});
+  barEls.forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0');
+  cur=i;elapsed=0;countUp(slideEls[i]);
+  document.getElementById('nextWrap').style.opacity=S[i].final?0:1;
+  document.getElementById('backBtn').style.opacity=i?1:.4;
+}
+function setPaused(v){paused=v;stage.classList.toggle('paused',v);
+  document.getElementById('pauseIco').innerHTML=v?'<path d="M8 5.5v13l11-6.5z" fill="#fff" stroke="none"/>':'<path d="M9 6v12M15 6v12"/>';
+  document.getElementById('pauseBtn').setAttribute('aria-label',v?'Play':'Pause')}
+function loop(now){
+  const dt=now-last;last=now;
+  if(!paused&&!overlay&&!S[cur].final){elapsed+=dt;const p=Math.min(1,elapsed/DUR);barEls[cur].firstChild.style.width=(p*100)+'%';if(p>=1)go(cur+1)}
+  else if(S[cur].final)barEls[cur].firstChild.style.width='100%';
+  requestAnimationFrame(loop);
+}
+document.getElementById('tapR').onclick=()=>go(cur+1);
+document.getElementById('tapL').onclick=()=>go(cur-1);
+document.getElementById('nextBtn').onclick=()=>go(cur+1);
+document.getElementById('backBtn').onclick=()=>go(cur-1);
+document.getElementById('pauseBtn').onclick=()=>setPaused(!paused);
+document.getElementById('shareBtn').onclick=()=>share(S[cur].share);
+slidesEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='find')openFinder();else{go(0)}});
+/* hold to pause, swipe to move */
+let px=0,py=0,holdT=0,held=false;
+stage.addEventListener('pointerdown',e=>{if(overlay||e.target.closest('button,input'))return;px=e.clientX;py=e.clientY;held=false;holdT=setTimeout(()=>{held=true;setPaused(true)},280)});
+stage.addEventListener('pointerup',e=>{clearTimeout(holdT);if(overlay)return;if(held){held=false;setPaused(false);e.preventDefault();return}
+  const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)>50||Math.abs(dy)>50){if(Math.abs(dy)>Math.abs(dx))go(cur+(dy<0?1:-1));else go(cur+(dx<0?1:-1))}});
+stage.addEventListener('click',e=>{if(held)e.stopPropagation()},true);
+document.addEventListener('keydown',e=>{
+  if(overlay){if(e.key==='Escape')closeTop();return}
+  if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key===' '){e.preventDefault();setPaused(!paused)}
+});
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+
+/* share */
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+async function share(text){
+  const url=/^https?:/.test(location.href)?location.href.split('#')[0]:'';
+  const full=text+"\n\nDevCore '23 Wrapped 2026"+(url?' → '+url:'');
+  if(navigator.share){try{await navigator.share({title:"DevCore '23 Wrapped",text:full});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(full);toast('Copied. Paste it in the group chat.')}catch{toast(full.slice(0,140))}
+}
+
+/* ---------- find yourself ---------- */
+function persona(p){
+  const r=x=>x/p.c;
+  if(p.r<=3)return['Main Character','You basically were the group chat.'];
+  if(p.de>=10&&r(p.de)>.04)return['The Ghost','Typed it, thought twice, deleted it.'];
+  if(p.st>=30&&r(p.st)>.3)return['Sticker Lord','Why type when a sticker says it better?'];
+  if(p.ni>=10&&r(p.ni)>.08)return['Night Crawler','Online while everyone else was asleep.'];
+  if(p.ln>=15)return['Link Plug','If there was a form, a group or a doc, you dropped it.'];
+  if(p.im>=30)return['Note Supplier','Lecture notes, timetables, screenshots. You had them.'];
+  if(p.q>=20&&r(p.q)>.18)return['Professional Asker','Somebody had to ask. It was you.'];
+  if(p.ed>=10&&r(p.ed)>.03)return['The Perfectionist','Edited until it was right.'];
+  if(p.r<=15)return['Core Member','The chat would feel empty without you.'];
+  if(p.c<15)return['Silent Watcher','Reading everything, saying almost nothing.'];
+  if(p.c<60)return['Cameo Star','You showed up when it mattered.'];
+  return['Steady Voice','Consistent, reliable, always around.'];
+}
+let finder=null,mine=null;
+function closeTop(){
+  const el=mine||finder;if(!el)return;
+  el.classList.remove('on');setTimeout(()=>el.remove(),650);
+  if(mine){mine=null;finder&&finder.querySelector('input').focus({preventScroll:true})}else{finder=null;overlay=0}
+}
+function openFinder(){
+  overlay=1;
+  finder=document.createElement('section');finder.className='sheet';finder.setAttribute('aria-label','Find yourself');
+  finder.innerHTML=`${aura('lav').replace('class="aura"','class="aura" style="--a1:#4b2cff;--a2:#1fb5a8;--a3:#ff6ad5"')}
+   <div class="sheet-head"><button class="circ" type="button" data-x aria-label="Back to the story"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Find yourself</h2></div>
+   <label class="search"><span class="note" style="position:absolute;width:1px;height:1px;overflow:hidden">Search your name</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search your name as it shows in the chat"></label>
+   <div class="plist" id="plist"></div>`;
+  stage.appendChild(finder);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>finder.classList.add('on')));
+  const q=finder.querySelector('#q'),list=finder.querySelector('#plist');
+  const norm=s=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const render=()=>{const v=norm(q.value.trim());const hits=PEOPLE.filter(p=>!v||norm(p.n).includes(v));
+    list.innerHTML=hits.length?hits.map(p=>`<button type="button" data-r="${p.r}"><span class="k">${p.r}</span>${av(p.n,'44px')}<span class="nm">${esc(p.n)}</span><span class="v">${fmt(p.c)}</span></button>`).join(''):`<p class="empty">No one matches “${esc(q.value)}”. Try part of the name, without the emojis.</p>`};
+  q.oninput=render;render();
+  list.onclick=e=>{const b=e.target.closest('button');if(b)openMine(PEOPLE[b.dataset.r-1])};
+  finder.querySelector('[data-x]').onclick=closeTop;
+  setTimeout(()=>q.focus({preventScroll:true}),450);
+}
+function openMine(p){
+  const [title,line]=persona(p);
+  const themes=['lime','lav','salmon','mint','pink','sun'];const th=T[themes[p.r%themes.length]];
+  mine=document.createElement('section');mine.className='mine';mine.setAttribute('aria-label',`${p.n}'s Wrapped`);
+  mine.style.setProperty('--acc',th.acc);
+  mine.innerHTML=`<div class="aura" aria-hidden="true" style="--a1:${th.a[0]};--a2:${th.a[1]};--a3:${th.a[2]}"><i></i><i></i><i></i></div>
+   <div class="mine-in">
+     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button class="circ" type="button" data-x aria-label="Back to search"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tag">Your 2026 Wrapped</span></div>
+     ${holoCard(p,p.r===1?'#1 TOP YAPPER':`#${p.r} OF 99`)}
+     <div class="persona"><small>Your chat personality</small><strong>${title}</strong><p>${line}</p></div>
+     <div class="grid6">
+       <div><b>${cnt(p.st)}</b><span>stickers sent</span></div>
+       <div><b>${cnt(p.ad)}</b><span>days active</span></div>
+       <div><b>${hr(p.ph)}</b><span>your peak hour</span></div>
+       <div><b>${MON[p.pm-1]}</b><span>your loudest month</span></div>
+       <div><b>${cnt(p.ni)}</b><span>messages from midnight to 5am</span></div>
+       <div><b>${cnt(p.de)}</b><span>messages deleted</span></div>
+     </div>
+     <div class="extra">
+       <span>Top emojis: <b style="font-size:22px">${p.e.join(' ')||'none, a true minimalist'}</b></span>
+       ${p.du?`<span>Your chat partner: <b>${esc(p.du)}</b>, the person you went back and forth with the most.</span>`:''}
+       <span>First message of 2026: <b>${p.fd}</b>. Top ${Math.max(1,Math.round(p.r/PEOPLE.length*100))}% of the class.</span>
+     </div>
+     <button class="cta" type="button" data-share style="align-self:center">Share my Wrapped</button>
+   </div>`;
+  stage.appendChild(mine);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{mine.classList.add('on');countUp(mine)}));
+  mine.querySelector('[data-x]').onclick=closeTop;
+  mine.querySelector('[data-share]').onclick=()=>share(`My DevCore '23 Wrapped 2026 🎁\n${title}: #${p.r} of 99 yappers\n${fmt(p.c)} messages · ${fmt(p.st)} stickers · peak hour ${hr(p.ph)}\nTop emojis: ${p.e.join(' ')||'none'}`);
+  setTimeout(()=>mine.querySelector('[data-x]').focus({preventScroll:true}),500);
+}
+
+go(0);requestAnimationFrame(loop);
+</script>
+
+</body>
+</html>
